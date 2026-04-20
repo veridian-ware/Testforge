@@ -1,0 +1,151 @@
+{
+  "name": "testforge",
+  "displayName": "TestForge - AI Test Coverage Analyzer",
+  "description": "Analyze test coverage, detect gaps, generate AI-powered tests, integrate with Jest/pytest, CI/CD coverage gates, and export reports",
+  "version": "0.2.0",
+  "publisher": "testforge",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Testing", "Linters"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "testforge.analyzeFile",
+        "title": "TestForge: Analyze Current File",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "testforge.analyzeWorkspace",
+        "title": "TestForge: Analyze Workspace Coverage",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "testforge.generateTests",
+        "title": "TestForge: Generate Missing Tests (Templates)",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "testforge.generateAITests",
+        "title": "TestForge: Generate Tests with AI ✨",
+        "icon": "$(hubot)"
+      },
+      {
+        "command": "testforge.runCoverage",
+        "title": "TestForge: Run Tests with Coverage (Jest/pytest)",
+        "icon": "$(play)"
+      },
+      {
+        "command": "testforge.generateGitHubAction",
+        "title": "TestForge: Generate GitHub Action (CI Coverage Gate)",
+        "icon": "$(github)"
+      },
+      {
+        "command": "testforge.exportReport",
+        "title": "TestForge: Export Coverage Report (HTML)",
+        "icon": "$(file)"
+      },
+      {
+        "command": "testforge.showDashboard",
+        "title": "TestForge: Open Dashboard",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "testforge",
+          "title": "TestForge",
+          "icon": "$(beaker)"
+        }
+      ]
+    },
+    "views": {
+      "testforge": [
+        {
+          "id": "testforge.coverageOverview",
+          "name": "Coverage Overview"
+        },
+        {
+          "id": "testforge.suggestions",
+          "name": "Test Suggestions"
+        },
+        {
+          "id": "testforge.risks",
+          "name": "Risk Areas"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TestForge",
+      "properties": {
+        "testforge.autoAnalyze": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically analyze files on save"
+        },
+        "testforge.minCoverageThreshold": {
+          "type": "number",
+          "default": 80,
+          "description": "Minimum coverage threshold (%)"
+        },
+        "testforge.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API key for AI-powered test generation (stored in VS Code settings)",
+          "markdownDescription": "Your [Anthropic API key](https://console.anthropic.com/settings/keys) for AI-powered test generation. Get one at console.anthropic.com."
+        },
+        "testforge.testPatterns": {
+          "type": "object",
+          "default": {
+            "javascript": ["**/*.test.{js,ts,jsx,tsx}", "**/*.spec.{js,ts,jsx,tsx}", "**/__tests__/**"],
+            "python": ["**/test_*.py", "**/*_test.py", "**/tests/**/*.py"]
+          },
+          "description": "Glob patterns for test files"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "testforge.analyzeFile",
+          "group": "navigation",
+          "when": "resourceLangId == javascript || resourceLangId == typescript || resourceLangId == python"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "testforge.generateAITests",
+          "group": "testforge",
+          "when": "resourceLangId == javascript || resourceLangId == typescript || resourceLangId == python"
+        },
+        {
+          "command": "testforge.generateTests",
+          "group": "testforge",
+          "when": "resourceLangId == javascript || resourceLangId == typescript || resourceLangId == python"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vsce:package": "vsce package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
